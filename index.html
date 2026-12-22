@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245f59"><link rel="manifest" href="manifest.webmanifest">
+<title>Dayora — Your day, your way</title>
+<style>
+:root{--ink:#203431;--muted:#71817d;--bg:#f4f7f4;--card:#fff;--green:#245f59;--mint:#e4f1eb;--line:#e6ece8;--gold:#e8b96c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#245f59,#397f70);color:white;padding:24px 20px 28px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:800;letter-spacing:-.6px}.tag{font-size:12px;opacity:.85}
+main{max-width:650px;margin:auto;padding:18px 16px 90px}.date{font-size:13px;opacity:.85;margin-top:20px}.greet{font-size:25px;font-weight:750;margin:5px 0}
+.summary{display:flex;gap:10px;margin-top:18px}.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:10px 13px;flex:1}.stat b{display:block;font-size:20px}.stat span{font-size:11px;opacity:.9}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0}.tab{border:0;border-radius:20px;padding:9px 14px;background:#e8eeea;color:#49605a;font-weight:650;white-space:nowrap}.tab.active{background:var(--green);color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #20343108}
+.panel h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.add{display:flex;gap:8px}.add input,.field{width:100%;border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:12px;font:inherit;min-width:0;color:var(--ink)}
+button{cursor:pointer;font:inherit}.primary{border:0;background:var(--green);color:white;border-radius:12px;padding:11px 15px;font-weight:700}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--green)}.task .t{flex:1}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.done .t{text-decoration:line-through;color:#98a49f}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{border:1px solid var(--line);background:#fbfdfb;border-radius:14px;padding:13px;text-align:left;color:var(--ink)}.quick b{display:block;font-size:14px}.quick span{font-size:11px;color:var(--muted)}
+.listitem{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.listitem:last-child{border:0}
+textarea{resize:vertical;min-height:75px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:24px;padding:10px}.nav button{border:0;background:none;color:#71817d;font-size:12px}.nav button strong{display:block;font-size:19px;color:var(--green)}
+.hide{display:none!important}.empty{text-align:center;padding:16px;color:var(--muted);font-size:13px}
+@media(min-width:600px){header{padding-left:max(20px,calc((100% - 610px)/2));padding-right:max(20px,calc((100% - 610px)/2))}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">✦ Dayora</div><div class="tag">YOUR DAY, YOUR WAY</div></div><div aria-label="profile">☀️</div></div>
+<div class="date" id="date"></div><div class="greet">Make today count.</div><div class="tag">A little more organized, one day at a time.</div>
+<div class="summary"><div class="stat"><b id="pending">0</b><span>TO DO</span></div><div class="stat"><b id="completed">0</b><span>COMPLETED</span></div><div class="stat"><b id="lists">0</b><span>LIST ITEMS</span></div></div></header>
+<main>
+<div class="tabs"><button class="tab active" data-tab="today">My Day</button><button class="tab" data-tab="lists">My Lists</button><button class="tab" data-tab="notes">Quick Notes</button><button class="tab" data-tab="goals">My Goals</button></div>
+<section id="today">
+<div class="panel"><h2>＋ Add a task</h2><div class="add"><input id="taskInput" placeholder="What do you need to do?"><button class="primary" id="addTask">Add</button></div><p class="muted">Tip: Start with one small thing you can finish today.</p></div>
+<div class="panel"><h2>Today's tasks</h2><div id="taskList"></div></div>
+<div class="panel"><h2>Quick actions</h2><div class="quick"><button onclick="switchTab('lists')">🛒 <b>Shopping list</b><span>Keep essentials handy</span></button><button onclick="switchTab('notes')">📝 <b>Quick note</b><span>Save a thought</span></button><button onclick="switchTab('goals')">🎯 <b>My goals</b><span>Track small wins</span></button><button onclick="focusTask()">⏰ <b>Plan today</b><span>Add your next task</span></button></div></div>
+</section>
+<section id="lists" class="hide"><div class="panel"><h2>My lists</h2><div class="add"><input id="listInput" placeholder="Add grocery or shopping item"><button class="primary" id="addList">Add</button></div><div id="listItems"></div></div></section>
+<section id="notes" class="hide"><div class="panel"><h2>Quick notes</h2><textarea id="noteInput" class="field" placeholder="Write anything you want to remember..."></textarea><button class="primary" id="saveNote" style="margin-top:9px">Save note</button><div id="notesList"></div></div></section>
+<section id="goals" class="hide"><div class="panel"><h2>My goals</h2><div class="add"><input id="goalInput" placeholder="A small goal for this week"><button class="primary" id="addGoal">Add</button></div><div id="goalItems"></div></div></section>
+<p class="muted" style="text-align:center;margin-top:24px">Prototype preview · Your entries stay on this device in this browser.</p>
+</main>
+<nav class="nav"><button onclick="switchTab('today')"><strong>⌂</strong>Today</button><button onclick="switchTab('lists')"><strong>☷</strong>Lists</button><button onclick="switchTab('notes')"><strong>✎</strong>Notes</button><button onclick="switchTab('goals')"><strong>☆</strong>Goals</button></nav>
+<script>
+const get=(k,d=[])=>JSON.parse(localStorage.getItem('dayora_'+k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem('dayora_'+k,JSON.stringify(v));
+let tasks=get('tasks'),items=get('items'),notes=get('notes'),goals=get('goals');
+const $=id=>document.getElementById(id);
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function stats(){$('pending').textContent=tasks.filter(x=>!x.done).length;$('completed').textContent=tasks.filter(x=>x.done).length;$('lists').textContent=items.length}
+function renderTasks(){$('taskList').innerHTML=tasks.length?'':'<div class="empty">Nothing planned yet. Add your first task above ✨</div>';tasks.forEach((x,i)=>{$('taskList').insertAdjacentHTML('beforeend',`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${i})"><div class="t"></div><button aria-label="delete" onclick="deleteTask(${i})" style="border:0;background:none;color:#9aa7a1">✕</button></div>`);$('taskList').lastChild.querySelector('.t').textContent=x.text}) ;stats()}
+function addTask(){let v=$('taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});put('tasks',tasks);$('taskInput').value='';renderTasks()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;put('tasks',tasks);renderTasks()}
+function deleteTask(i){tasks.splice(i,1);put('tasks',tasks);renderTasks()}
+function renderItems(){$('listItems').innerHTML=items.length?'':'<div class="empty">Your list is empty. Add something you need.</div>';items.forEach((x,i)=>{$('listItems').insertAdjacentHTML('beforeend',`<div class="listitem"><span></span><button onclick="delItem(${i})" style="border:0;background:none;color:#9aa7a1">✕</button></div>`);$('listItems').lastChild.querySelector('span').textContent=x})}
+function delItem(i){items.splice(i,1);put('items',items);renderItems();stats()}
+function renderNotes(){$('notesList').innerHTML='';notes.forEach((n,i)=>{$('notesList').insertAdjacentHTML('beforeend',`<div class="listitem"><span></span><button onclick="delNote(${i})" style="border:0;background:none;color:#9aa7a1">✕</button></div>`);$('notesList').lastChild.querySelector('span').textContent=n})}
+function delNote(i){notes.splice(i,1);put('notes',notes);renderNotes()}
+function renderGoals(){$('goalItems').innerHTML=goals.length?'':'<div class="empty">Add one small goal to get started 🎯</div>';goals.forEach((g,i)=>{$('goalItems').insertAdjacentHTML('beforeend',`<div class="task ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal(${i})"><div class="t"></div><button onclick="delGoal(${i})" style="border:0;background:none;color:#9aa7a1">✕</button></div>`);$('goalItems').lastChild.querySelector('.t').textContent=g.text})}
+function toggleGoal(i){goals[i].done=!goals[i].done;put('goals',goals);renderGoals()}
+function delGoal(i){goals.splice(i,1);put('goals',goals);renderGoals()}
+function switchTab(t){document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));$(t).classList.remove('hide');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+function focusTask(){switchTab('today');$('taskInput').focus()}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+$('addList').onclick=()=>{let v=$('listInput').value.trim();if(v){items.unshift(v);put('items',items);$('listInput').value='';renderItems();stats()}};
+$('saveNote').onclick=()=>{let v=$('noteInput').value.trim();if(v){notes.unshift(v);put('notes',notes);$('noteInput').value='';renderNotes()}};
+$('addGoal').onclick=()=>{let v=$('goalInput').value.trim();if(v){goals.unshift({text:v,done:false});put('goals',goals);$('goalInput').value='';renderGoals()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+renderTasks();renderItems();renderNotes();renderGoals();stats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

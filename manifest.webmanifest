@@ -1,0 +1,9 @@
+{
+  "name": "Dayora — Your Day, Your Way",
+  "short_name": "Dayora",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#245f59",
+  "description": "A simple everyday organizer for tasks, lists, notes and goals."
+}
