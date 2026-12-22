@@ -1,7 +1,19 @@
-DAYORA PROTOTYPE
-1. Extract this ZIP.
-2. Open index.html in a modern browser to try the prototype.
-3. Your tasks, lists, notes and goals are stored locally in that browser.
-4. For Android home-screen installation, the files must be hosted over HTTPS (for example, GitHub Pages). Then open the hosted link in Chrome and choose 'Add to Home screen' / 'Install app'.
+NOTMINDER
+Your Personal Life Assistant
 
-This is an early prototype, not a production app. It does not yet send scheduled notifications, sync across devices, support accounts/family sharing, or provide cloud backup. The name Dayora is provisional and has not been legally cleared.
+Your Day. Your Way.
+
+FEATURES
+1. Daily Planner
+2. Tasks and To-do Lists
+3. Reminders
+4. Quick Notes
+5. Personal Goals
+6. Family Organizer
+
+ABOUT
+NOTMINDER is an everyday personal organizer designed to help people manage their daily life in one place.
+
+This is an early prototype, not a production-ready app. Data is currently stored locally in the browser. Scheduled notifications, account login, family sharing, cloud sync and cloud backup are not yet available.
+
+The app is under development.
