@@ -1,6 +1,6 @@
 {
-  "name": "Dayora — Your Day, Your Way",
-  "short_name": "Dayora",
+  "name": "NOTMINDER - Your Personal Life Assistant",
+  "short_name": "NOTMINDER",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f7f4",
