@@ -1,9 +1,1 @@
-{
-  "name": "NOTMINDER — Your Day, Your Way",
-  "short_name": "NOTMINDER",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fbf8ff",
-  "theme_color": "#7864a8",
-  "description": "Your Personal Life Assistant"
-}
+{"name":"NOTMINDER","short_name":"NOTMINDER","start_url":"./","display":"standalone","background_color":"#fbf8ff","theme_color":"#7763a8"}

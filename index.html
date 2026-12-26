@@ -21,6 +21,18 @@ button{font:inherit;cursor:pointer}.btn{border:0;background:var(--lav);color:whi
 .timer{text-align:center;padding:14px}.clock{font-size:48px;font-weight:850;letter-spacing:2px;color:var(--lav);font-variant-numeric:tabular-nums}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:none;color:var(--muted);font-size:11px}.bottom strong{display:block;font-size:19px;color:var(--lav)}
 .notice{background:#f5effb;border-radius:12px;padding:10px;font-size:12px;color:#675780;line-height:1.5}
 @media(min-width:600px){header{padding-left:max(18px,calc((100% - 644px)/2));padding-right:max(18px,calc((100% - 644px)/2))}}
+
+/* NOTMINDER reminder alarm overlay */
+.alarm-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(43,29,72,.72);backdrop-filter:blur(7px)}
+.alarm-overlay.show{display:flex;animation:alarmPulse 1s infinite alternate}
+.alarm-card{width:min(100%,430px);background:#fff;border:3px solid #8a70bd;border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 18px 60px #160b2d66}
+.alarm-card .alarm-bell{font-size:54px;animation:bellShake .45s infinite}
+.alarm-card h2{margin:12px 0 8px;color:#49366e;font-size:26px}
+.alarm-card p{font-size:18px;color:#554b65;overflow-wrap:anywhere}
+.alarm-card button{border:0;border-radius:14px;padding:13px 22px;background:#8064b0;color:#fff;font-weight:700;font-size:16px;margin-top:14px}
+@keyframes alarmPulse{from{background:rgba(43,29,72,.72)}to{background:rgba(139,103,190,.88)}}
+@keyframes bellShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">✦ NOTMINDER</div><div class="tag">YOUR PERSONAL LIFE ASSISTANT</div></div><button class="iconbtn" id="shareApp" aria-label="Share app">↗</button></div>
@@ -42,7 +54,7 @@ button{font:inherit;cursor:pointer}.btn{border:0;background:var(--lav);color:whi
 </div></div><div class="panel"><h2>Coming next</h2><div class="notice">Family sharing, cloud sync and shared accounts need a secure online backend. This version keeps your data on this device and includes sharing through your phone's share menu.</div></div>
 </section>
 <section id="tasks" class="hide"><div class="section-title">My Tasks</div><div class="panel"><h2>Add a task</h2><div class="row"><input id="taskInput" placeholder="What do you need to do?"><button class="btn" id="addTask">Add</button></div></div><div class="panel"><h2>All tasks</h2><div id="taskList"></div></div></section>
-<section id="reminders" class="hide"><div class="section-title">Reminders</div><div class="panel"><h2>Create a reminder</h2><input id="remText" placeholder="What should NOTMINDER remind you?"><div class="row" style="margin-top:8px"><input id="remWhen" type="datetime-local"><button class="btn" id="addReminder">Save</button></div><p class="muted">Allow notifications when asked. Reminder alerts are checked while the app is running; browser/Android battery settings may affect delivery if the app is closed.</p><button class="btn alt small" id="enableNotify">Enable notifications</button></div><div class="panel"><h2>Upcoming & past reminders</h2><div id="remList"></div></div></section>
+<section id="reminders" class="hide"><div class="section-title">Reminders</div><div class="panel"><h2>Create a reminder</h2><input id="remText" placeholder="What should NOTMINDER remind you?"><div class="row" style="margin-top:8px"><input id="remWhen" type="datetime-local"><button class="btn" id="addReminder">Save</button></div><p class="muted">Allow notifications when asked. Reminder alerts are checked while the app is running; browser/Android battery settings may affect delivery if the app is closed.</p><button class="btn alt small" id="enableNotify">Enable notifications</button> <button class="btn alt small" id="testAlarm">Test popup + sound</button></div><div class="panel"><h2>Upcoming & past reminders</h2><div id="remList"></div></div></section>
 <section id="timer" class="hide"><div class="section-title">Timer & Stopwatch</div><div class="panel timer"><div class="muted">COUNTDOWN TIMER</div><div class="row"><input id="mins" type="number" min="0" max="999" value="5" aria-label="Minutes"><input id="secs" type="number" min="0" max="59" value="0" aria-label="Seconds"></div><div class="clock" id="countClock">05:00</div><div class="row" style="justify-content:center"><button class="btn" id="countStart">Start</button><button class="btn alt" id="countPause">Pause</button><button class="btn gold" id="countReset">Reset</button></div></div>
 <div class="panel timer"><div class="muted">STOPWATCH</div><div class="clock" id="stopClock">00:00</div><div class="row" style="justify-content:center"><button class="btn" id="stopStart">Start</button><button class="btn alt" id="stopPause">Pause</button><button class="btn gold" id="stopReset">Reset</button></div></div></section>
 <section id="lists" class="hide"><div class="section-title">My Lists</div><div class="panel"><h2>Shopping / to-buy list</h2><div class="row"><input id="listInput" placeholder="Add an item"><button class="btn" id="addList">Add</button></div><div id="listItems"></div><button class="btn alt small" id="shareList">Share list ↗</button></div></section>
@@ -51,6 +63,16 @@ button{font:inherit;cursor:pointer}.btn{border:0;background:var(--lav);color:whi
 <div class="muted" style="text-align:center;padding:15px">NOTMINDER · Your Day, Your Way</div>
 </main>
 <nav class="bottom"><button onclick="go('home')"><strong>⌂</strong>Home</button><button onclick="go('tasks')"><strong>☑</strong>Tasks</button><button onclick="go('reminders')"><strong>♧</strong>Reminders</button><button onclick="go('timer')"><strong>◷</strong>Timer</button><button onclick="go('lists')"><strong>☷</strong>Lists</button></nav>
+
+<div id="alarmOverlay" class="alarm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle">
+  <div class="alarm-card">
+    <div class="alarm-bell">🔔</div>
+    <h2 id="alarmTitle">NOTMINDER REMINDER</h2>
+    <p id="alarmMessage">It's time for your reminder.</p>
+    <button id="dismissAlarm" type="button">Dismiss / बंद करें</button>
+  </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id), get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('dayora_'+k)||localStorage.getItem('notminder_'+k)||JSON.stringify(d))}catch{return d}}, put=(k,v)=>localStorage.setItem('notminder_'+k,JSON.stringify(v));
 let tasks=get('tasks'),items=get('items'),notes=get('notes'),goals=get('goals'),reminders=get('reminders');
@@ -72,10 +94,57 @@ function renderGoals(){$('goalItems').innerHTML=goals.map((g,i)=>`<div class="ta
 $('addGoal').onclick=()=>{let v=$('goalInput').value.trim();if(v){goals.unshift({text:v,done:false});put('goals',goals);$('goalInput').value='';renderGoals()}};
 async function shareText(text){if(navigator.share){try{await navigator.share({title:'NOTMINDER',text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Copied. You can paste it into WhatsApp or another app.')}else alert(text)}
 $('shareApp').onclick=()=>shareText('Try NOTMINDER — Your Personal Life Assistant! '+location.href);
-async function askNotify(){if(!('Notification'in window)){alert('Notifications are not supported in this browser.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifications enabled.':'Notifications were not enabled.')} $('enableNotify').onclick=askNotify;
+async function askNotify(){if(!('Notification'in window)){alert('Notifications are not supported in this browser.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifications enabled.':'Notifications were not enabled.')} $('enableNotify').onclick=askNotify; $('testAlarm').onclick=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){alarmAudioCtx=new AC();alarmAudioCtx.resume();}}catch(e){} startAlarm('This is a NOTMINDER test reminder.');};
 function renderReminders(){$('remList').innerHTML=reminders.map((r,i)=>`<div class="task"><div class="txt">${esc(r.text)}<span class="sub">${new Date(r.when).toLocaleString()} · ${r.fired?'Alert sent':'Pending'}</span></div><button class="iconbtn" onclick="reminders.splice(${i},1);put('reminders',reminders);renderReminders()">✕</button></div>`).join('')||'<div class="empty">No reminders added.</div>';stats()}
-$('addReminder').onclick=()=>{let text=$('remText').value.trim(),when=$('remWhen').value;if(!text||!when)return alert('Enter reminder and date/time.');if(new Date(when).getTime()<=Date.now())return alert('Choose a future time.');reminders.push({text,when:new Date(when).toISOString(),fired:false});put('reminders',reminders);$('remText').value='';$('remWhen').value='';renderReminders()};
-function checkReminders(){let changed=false;reminders.forEach(r=>{if(!r.fired&&new Date(r.when).getTime()<=Date.now()){r.fired=true;changed=true;if('Notification'in window&&Notification.permission==='granted')new Notification('NOTMINDER Reminder',{body:r.text});else alert('Reminder: '+r.text)}});if(changed){put('reminders',reminders);renderReminders()}}setInterval(checkReminders,15000);
+$('addReminder').onclick=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!alarmAudioCtx)alarmAudioCtx=new AC();alarmAudioCtx.resume();}}catch(e){} let text=$('remText').value.trim(),when=$('remWhen').value;if(!text||!when)return alert('Enter reminder and date/time.');if(new Date(when).getTime()<=Date.now())return alert('Choose a future time.');reminders.push({text,when:new Date(when).toISOString(),fired:false});put('reminders',reminders);$('remText').value='';$('remWhen').value='';renderReminders()};
+
+let alarmAudioCtx=null, alarmSoundTimer=null, alarmQueue=[];
+function playAlarmBeep(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!alarmAudioCtx)alarmAudioCtx=new AC();
+    if(alarmAudioCtx.state==='suspended')alarmAudioCtx.resume();
+    const osc=alarmAudioCtx.createOscillator(), gain=alarmAudioCtx.createGain();
+    osc.type='sine';osc.frequency.value=880;gain.gain.setValueAtTime(.0001,alarmAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.22,alarmAudioCtx.currentTime+.03);
+    gain.gain.exponentialRampToValueAtTime(.0001,alarmAudioCtx.currentTime+.28);
+    osc.connect(gain);gain.connect(alarmAudioCtx.destination);osc.start();osc.stop(alarmAudioCtx.currentTime+.3);
+  }catch(e){}
+}
+function startAlarm(text){
+  $('alarmMessage').textContent=text;
+  $('alarmOverlay').classList.add('show');
+  try{if(navigator.vibrate)navigator.vibrate([500,250,500,250,800])}catch(e){}
+  playAlarmBeep();
+  if(alarmSoundTimer)clearInterval(alarmSoundTimer);
+  alarmSoundTimer=setInterval(()=>{playAlarmBeep();try{if(navigator.vibrate)navigator.vibrate([250,150,250])}catch(e){}},1100);
+  try{if('Notification'in window&&Notification.permission==='granted'){
+    const n=new Notification('NOTMINDER Reminder',{body:text,tag:'notminder-'+Date.now(),requireInteraction:true});
+    n.onclick=()=>{window.focus();$('alarmOverlay').classList.add('show');n.close()};
+  }}catch(e){}
+}
+function stopAlarm(){
+  if(alarmSoundTimer){clearInterval(alarmSoundTimer);alarmSoundTimer=null}
+  try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}
+  $('alarmOverlay').classList.remove('show');
+  alarmQueue=[];
+}
+$('dismissAlarm').onclick=stopAlarm;
+function checkReminders(){
+  let changed=false;
+  reminders.forEach(r=>{
+    if(!r.fired&&new Date(r.when).getTime()<=Date.now()){
+      r.fired=true;changed=true;alarmQueue.push(r.text);
+    }
+  });
+  if(changed){put('reminders',reminders);renderReminders()}
+  if(alarmQueue.length&&!$('alarmOverlay').classList.contains('show'))startAlarm(alarmQueue.shift());
+}
+setInterval(checkReminders,3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+window.addEventListener('focus',checkReminders);
+
 let cdInt=null,cdLeft=300,swInt=null,swMs=0,swStart=0;
 function fmt(ms){let s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function setCd(){cdLeft=Math.max(0,(+($('mins').value)||0)*60+(+($('secs').value)||0));$('countClock').textContent=fmt(cdLeft*1000)}

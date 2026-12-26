@@ -1,9 +1,6 @@
-NOTMINDER V2 PROTOTYPE
-- Extract the ZIP and host the folder on an HTTPS site (for example GitHub Pages).
-- Open the HTTPS link in Chrome and choose Install app / Add to Home screen.
-- Existing Dayora local data is read from the dayora_ keys and new changes are saved under notminder_ keys.
-- Includes Home dashboard, tasks with completion checkboxes, lists, notes, goals, reminders, countdown timer, stopwatch and native share-sheet sharing.
-IMPORTANT LIMITATIONS
-- Data is stored on this device/browser only; there is no account, cloud sync, or family collaboration backend.
-- Reminder alerts are checked while the app is running. Browser notifications require permission; Android/browser battery restrictions may delay or prevent alerts when the app is closed. This is not a guaranteed alarm-clock replacement.
-- Share uses Android/browser's native share sheet when supported; otherwise it copies text.
+NOTMINDER — SAME DESIGN + REMINDER ALARM
+Upload and replace index.html, manifest.webmanifest and sw.js in the root of your existing GitHub Pages repository.
+Keep the existing icons folder if you have one.
+After GitHub Pages deploys, open the site in Chrome, refresh it, then close and reopen the installed NOTMINDER app.
+In Reminders, tap Enable notifications and Test popup + sound once to allow notifications and unlock sound.
+The alarm popup flashes, beeps repeatedly and vibrates while the app page is active. Web pages cannot guarantee exact-time alarms when fully closed or suspended by Android. Keep Android Clock alarms as backup.
